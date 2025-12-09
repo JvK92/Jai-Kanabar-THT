@@ -18,10 +18,14 @@ import org.jai.kanabar.tech.home.model.dto.UserResponse;
 import org.jai.kanabar.tech.home.model.error.BadRequestErrorResponse;
 import org.jai.kanabar.tech.home.model.error.ErrorResponse;
 import org.jai.kanabar.tech.home.service.UserService;
+import org.jai.kanabar.tech.home.util.SecurityUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Objects;
 
 @Slf4j
 @Validated
@@ -65,7 +69,9 @@ public class UserController {
             @Parameter(description = "ID of the user", required = true, in = ParameterIn.PATH)
             @Pattern(regexp = "^usr-[A-Za-z0-9]+$") @PathVariable("userId") String userId
     ) {
-        return ResponseEntity.ok(userService.getUser(userId));
+        String requestorId = SecurityUtils.getCurrentUserId();
+        log.info(requestorId);
+        return ResponseEntity.of(userService.getUser(requestorId, userId));
     }
 
     @PatchMapping(value = "/{userId}", produces = "application/json", consumes = "application/json")
@@ -86,7 +92,8 @@ public class UserController {
             @Valid @RequestBody UpdateUserRequest request
     ) {
         log.info("Updating user: {}", userId);
-        return ResponseEntity.ok(userService.updateUser(userId, request));
+        String requestorId = SecurityUtils.getCurrentUserId();
+        return ResponseEntity.of(userService.updateUser(requestorId, userId, request));
     }
 
     // Note: I commented out the delete call in the Service layer earlier,

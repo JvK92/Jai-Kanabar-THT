@@ -3,7 +3,7 @@ package org.jai.kanabar.tech.home.mapper;
 import org.jai.kanabar.tech.home.model.dto.CreateUserRequest;
 import org.jai.kanabar.tech.home.model.dto.UserAddress;
 import org.jai.kanabar.tech.home.model.dto.UserResponse;
-import org.jai.kanabar.tech.home.model.entity.Address;
+import org.jai.kanabar.tech.home.model.entity.AddressEntity;
 import org.jai.kanabar.tech.home.model.entity.UserEntity;
 import org.springframework.stereotype.Component;
 
@@ -26,7 +26,7 @@ public class UserMapper {
     }
 
     // Helper for Address mapping
-    private UserAddress toDtoAddress(Address address) {
+    private UserAddress toDtoAddress(AddressEntity address) {
         if (address == null) return null;
         return UserAddress.builder()
                 .line1(address.getLine1())
@@ -45,7 +45,7 @@ public class UserMapper {
                 .name(request.getName())
                 .email(request.getEmail())
                 .phoneNumber(request.getPhoneNumber())
-                .address(Address.builder()
+                .address(AddressEntity.builder()
                         .line1(request.getAddress().getLine1())
                         .line2(request.getAddress().getLine2())
                         .line3(request.getAddress().getLine3())

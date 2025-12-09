@@ -19,6 +19,7 @@ import org.jai.kanabar.tech.home.model.dto.UpdateBankAccountRequest;
 import org.jai.kanabar.tech.home.model.error.BadRequestErrorResponse;
 import org.jai.kanabar.tech.home.model.error.ErrorResponse;
 import org.jai.kanabar.tech.home.service.BankAccountService;
+import org.jai.kanabar.tech.home.util.SecurityUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -53,7 +54,8 @@ public class BankAccountController {
             @Valid @RequestBody CreateBankAccountRequest request
     ) {
         log.info("Creating account: {}", request.getName());
-        String userId = (String) Objects.requireNonNull(SecurityContextHolder.getContext().getAuthentication()).getPrincipal();
+        String userId = SecurityUtils.getCurrentUserId();
+        log.info("Current user: {}", userId);
         return ResponseEntity.status(HttpStatus.CREATED).body(bankAccountService.createAccount(userId, request));
     }
 
@@ -68,7 +70,8 @@ public class BankAccountController {
             security = {@SecurityRequirement(name = "bearerAuth")}
     )
     public ResponseEntity<ListBankAccountsResponse> listAccounts() {
-        return ResponseEntity.ok(bankAccountService.getAllAccounts());
+        String requesterId = SecurityUtils.getCurrentUserId();
+        return ResponseEntity.ok(bankAccountService.getAllAccountsForUserId(requesterId));
     }
 
     @GetMapping(value = "/{accountNumber}", produces = "application/json")
@@ -85,7 +88,8 @@ public class BankAccountController {
             @Parameter(description = "Account number", required = true, in = ParameterIn.PATH)
             @Pattern(regexp = "^01\\d{6}$") @PathVariable("accountNumber") String accountNumber
     ) {
-        return ResponseEntity.ok(bankAccountService.getAccount(accountNumber));
+        String requesterId = SecurityUtils.getCurrentUserId();
+        return ResponseEntity.ok(bankAccountService.getAccountForUserId(requesterId, accountNumber));
     }
 
     @PatchMapping(value = "/{accountNumber}", produces = "application/json", consumes = "application/json")

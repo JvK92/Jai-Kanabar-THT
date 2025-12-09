@@ -34,3 +34,19 @@ spring:
       # Allow frames so the console UI renders correctly
       settings:
         web-allow-others: true
+
+  # ... existing spring/server config ...
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expose Health, Info, and the new Prometheus endpoint
+        include: health, info, prometheus
+  endpoint:
+    health:
+      # Show full details (disk space, db status) instead of just "UP"
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name} # Adds app name to every metric

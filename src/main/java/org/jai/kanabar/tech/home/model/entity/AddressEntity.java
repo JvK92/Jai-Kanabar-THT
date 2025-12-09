@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Embeddable
-public class Address {
+public class AddressEntity {
     private String line1;
     private String line2;
     private String line3;

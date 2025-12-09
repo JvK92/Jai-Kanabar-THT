@@ -26,7 +26,7 @@ public class UserEntity {
     private String name;
 
     @Embedded
-    private Address address;
+    private AddressEntity address;
 
     @Column(nullable = false)
     private String phoneNumber;

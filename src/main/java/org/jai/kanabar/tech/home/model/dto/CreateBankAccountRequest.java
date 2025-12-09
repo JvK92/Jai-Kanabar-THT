@@ -24,9 +24,4 @@ public class CreateBankAccountRequest {
     @Schema(name = "accountType", requiredMode = Schema.RequiredMode.REQUIRED)
     @JsonProperty("accountType")
     private AccountType accountType;
-
-    @NotNull
-    @Schema(name = "userId", requiredMode = Schema.RequiredMode.REQUIRED, description = "The ID of the user owning this account", example = "usr-1234567890")
-    @JsonProperty("userId")
-    private String userId;
 }

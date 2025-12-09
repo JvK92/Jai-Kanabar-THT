@@ -39,14 +39,14 @@ public class BankAccountService {
         return mapper.toResponse(saved);
     }
 
-    public BankAccountResponse getAccount(String accountNumber) {
+    public BankAccountResponse getAccountForUserId(String requesterId, String accountNumber) {
         BankAccountEntity entity = accountRepository.findById(accountNumber)
                 .orElseThrow(() -> new ResourceNotFoundException("Account not found: " + accountNumber));
         return mapper.toResponse(entity);
     }
 
-    public ListBankAccountsResponse getAllAccounts() {
-        List<BankAccountResponse> list = accountRepository.findAll().stream()
+    public ListBankAccountsResponse getAllAccountsForUserId(String requesterId) {
+        List<BankAccountResponse> list = accountRepository.findByUser_Id(requesterId).stream()
                 .map(mapper::toResponse)
                 .toList();
 

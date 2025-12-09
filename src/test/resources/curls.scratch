@@ -1,0 +1,67 @@
+Create new User (NoAuth):
+
+curl -X POST http://localhost:8080/v1/users \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Jai Kanabar",
+    "email": "jai@test.com",
+    "phoneNumber": "+447700900000",
+    "address": {
+        "line1": "10 Downing Street",
+        "town": "London",
+        "county": "Greater London",
+        "postcode": "SW1A 2AA"
+    }
+  }'
+
+  Login:
+
+  curl -X POST http://localhost:8080/auth/login/<UserID Generated from Create>
+
+  Fetch user:
+
+  curl -X GET http://localhost:8080/v1/users/usr-a65dbf6007 \
+    -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c3ItYTY1ZGJmNjAwNyIsImlhdCI6MTc2NTI5NjEwNCwiZXhwIjoxNzY1MzgyNTA0fQ.QarDTdCV8qQSM8ftLodsllJSXR5GxOAuDV0dNrfn0aQ"
+
+  Create Bank Account:
+
+//Change Bearer to match jwt supplied from login
+
+  curl -X POST http://localhost:8080/v1/accounts \
+    -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c3ItODkxNWFjODEwOSIsImlhdCI6MTc2NTI5NTAyNiwiZXhwIjoxNzY1MzgxNDI2fQ.MXwpz8gZEmkMRTlx3lSAvdaTnEHHwin3v7wil_B2qf4" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "name": "Main Current Account",
+      "accountType": "personal"
+    }'
+
+fetch bank account account:
+
+curl -X GET http://localhost:8080/v1/accounts/01613349\
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c3ItODkxNWFjODEwOSIsImlhdCI6MTc2NTI5NTAyNiwiZXhwIjoxNzY1MzgxNDI2fQ.MXwpz8gZEmkMRTlx3lSAvdaTnEHHwin3v7wil_B2qf4"
+
+  update user:
+
+  curl -X PATCH http://localhost:8080/v1/users/usr-8915ac8109 \
+    -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c3ItODkxNWFjODEwOSIsImlhdCI6MTc2NTI5NTAyNiwiZXhwIjoxNzY1MzgxNDI2fQ.MXwpz8gZEmkMRTlx3lSAvdaTnEHHwin3v7wil_B2qf4" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "name": "Jai The Architect Kanabar"
+    }'
+
+    create Transaction:
+
+    curl -X POST http://localhost:8080/v1/accounts/01613348/transactions \
+      -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c3ItODkxNWFjODEwOSIsImlhdCI6MTc2NTI5NTAyNiwiZXhwIjoxNzY1MzgxNDI2fQ.MXwpz8gZEmkMRTlx3lSAvdaTnEHHwin3v7wil_B2qf4" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "amount": 1000.00,
+        "currency": "GBP",
+        "type": "deposit",
+        "reference": "Tech Test Bonus"
+      }'
+
+    Delete User:
+
+    curl -X DELETE http://localhost:8080/v1/users/usr-8915ac8109 \
+                   -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c3ItODkxNWFjODEwOSIsImlhdCI6MTc2NTI5NTAyNiwiZXhwIjoxNzY1MzgxNDI2fQ.MXwpz8gZEmkMRTlx3lSAvdaTnEHHwin3v7wil_B2qf4"
