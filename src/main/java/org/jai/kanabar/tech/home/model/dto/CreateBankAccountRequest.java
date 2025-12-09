@@ -1,0 +1,32 @@
+package org.jai.kanabar.tech.home.model.dto;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.jai.kanabar.tech.home.model.enums.AccountType;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class CreateBankAccountRequest {
+
+    @NotNull
+    @Schema(name = "name", requiredMode = Schema.RequiredMode.REQUIRED)
+    @JsonProperty("name")
+    private String name;
+
+    @NotNull
+    @Schema(name = "accountType", requiredMode = Schema.RequiredMode.REQUIRED)
+    @JsonProperty("accountType")
+    private AccountType accountType;
+
+    @NotNull
+    @Schema(name = "userId", requiredMode = Schema.RequiredMode.REQUIRED, description = "The ID of the user owning this account", example = "usr-1234567890")
+    @JsonProperty("userId")
+    private String userId;
+}
